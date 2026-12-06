@@ -33,12 +33,15 @@
   endif
 -%}
 
-{%- assign _vendor = product.vendor | strip | downcase -%}
-{%- assign _price_excluded = false -%}
-{%- if _vendor == 'uttermost' or _vendor == 'hapny home' or _vendor == 'inspire hardware' or _vendor == 'forge hardware studio' or product.tags contains 'Wooj Design' -%}
-  {%- assign _price_excluded = true -%}
-{%- endif -%}
-{%- if _price_excluded == false %}
+{%- comment -%}
+  Vendors listed here hide their price and show "Available In-Store Only".
+  Every other vendor shows its price. Names are lowercase and matched exactly.
+{%- endcomment -%}
+{%- liquid
+  assign _in_store_vendors = 'discontinued,other,revelation,tpmost' | split: ','
+  assign _vendor = product.vendor | strip | downcase
+-%}
+{%- if _in_store_vendors contains _vendor %}
   <div class="price">
     <div class="price__container">
       <div class="price__regular" style="font-size: 14px !important;">
