@@ -60,8 +60,11 @@
                 render 'fd-hide-free-shipping', product: product, text: fd_fs_text
               endcapture
               assign fd_hide_fs_block = fd_hide_fs_block | strip
+              assign fd_ann_text = b.text
+              if fd_hide_fs_block == 'true'
+                assign fd_ann_text = settings.motor_freight_callout_line1 | append: ' ' | append: settings.motor_freight_callout_line2 | strip
+              endif
             -%}
-            {%- if fd_hide_fs_block == 'true' -%}{%- continue -%}{%- endif -%}
             {% if section.settings.separator_text != blank and fd_ann_shown > 0 %}
               <div class="ann-sep" aria-hidden="true">{{ section.settings.separator_text }}</div>
             {% endif %}
@@ -74,10 +77,10 @@
                   {% if b.preview_image != blank %}
                   data-preview="{{ b.preview_image | image_url: width: 480 }}"
                   {% endif %}>
-                  {{ b.text }}
+                  {{ fd_ann_text }}
                 </a>
               {% else %}
-                <span class="ann-text">{{ b.text }}</span>
+                <span class="ann-text">{{ fd_ann_text }}</span>
               {% endif %}
             </div>
           {% endfor %}

@@ -370,9 +370,11 @@
         <span data-slide-cart-subtotal>{{ cart.total_price | money }}</span>
       </div>
 
-      {% unless free_shipping_enabled or fd_cart_has_motor_freight %}
+      {% if fd_cart_has_motor_freight %}
+        <p class="tp-slide-cart__note">{{ settings.motor_freight_callout_line1 }} {{ settings.motor_freight_callout_line2 }}</p>
+      {% elsif free_shipping_enabled == false %}
         <p class="tp-slide-cart__note">As a new customer you qualify for free shipping.</p>
-      {% endunless %}
+      {% endif %}
 
       <div class="tp-slide-cart__actions">
         <button class="hapny_button button button--primary tp-slide-cart__checkout" name="checkout">
