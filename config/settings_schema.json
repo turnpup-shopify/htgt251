@@ -196,6 +196,26 @@
         "info": "Set the cart subtotal (in store currency) required to unlock free shipping."
       },
       {
+        "type": "number",
+        "id": "motor_freight_free_shipping_threshold",
+        "label": "Motor Freight free shipping threshold",
+        "default": 2000,
+        "info": "Motor Freight items priced above this amount show free shipping messaging. Match the free rate in the US Motor Freight shipping profile."
+      },
+      {
+        "type": "text",
+        "id": "motor_freight_callout_line1",
+        "label": "Motor Freight callout line 1",
+        "default": "Speedy Shipping &",
+        "info": "Replaces free shipping callouts on Motor Freight items below the threshold. Two line badges show each line separately."
+      },
+      {
+        "type": "text",
+        "id": "motor_freight_callout_line2",
+        "label": "Motor Freight callout line 2",
+        "default": "Round the Clock Customer Service"
+      },
+      {
         "type": "text",
         "id": "slide_cart_free_shipping_message_locked",
         "label": "Locked message",

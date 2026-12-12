@@ -81,8 +81,14 @@
             render 'fd-hide-free-shipping', product: product, text: fd_fs_text
           endcapture
           assign fd_hide_fs_block = fd_hide_fs_block | strip
+          assign fd_tb_title = block.settings.title
+          assign fd_tb_text = block.settings.text
+          if fd_hide_fs_block == 'true'
+            assign fd_tb_title = settings.motor_freight_callout_line1
+            assign fd_tb_text = settings.motor_freight_callout_line2
+          endif
         -%}
-        {%- if block.type == 'trust_item' and fd_hide_fs_block != 'true' -%}
+        {%- if block.type == 'trust_item' -%}
           {%- assign fd_trust_items_shown = fd_trust_items_shown | plus: 1 -%}
           <li class="trust-bar__item" {{ block.shopify_attributes }}>
 
@@ -128,11 +134,11 @@
               {%- endif -%}
 
               <div class="trust-bar__item-content">
-                {%- if block.settings.title != blank -%}
-                  <p class="trust-bar__item-title">{{ block.settings.title | escape }}</p>
+                {%- if fd_tb_title != blank -%}
+                  <p class="trust-bar__item-title">{{ fd_tb_title | escape }}</p>
                 {%- endif -%}
-                {%- if block.settings.text != blank -%}
-                  <p class="trust-bar__item-text">{{ block.settings.text | escape }}</p>
+                {%- if fd_tb_text != blank -%}
+                  <p class="trust-bar__item-text">{{ fd_tb_text | escape }}</p>
                 {%- endif -%}
               </div>
             </div>

@@ -1,8 +1,13 @@
 {% comment %}
-  Outputs `true` when free shipping messaging must be hidden for a product.
+  Outputs `true` when free shipping messaging must not show for a product.
+  Short callouts swap in the `motor_freight_callout_line1` / `_line2` theme
+  settings instead. Long copy such as accordion tabs is hidden.
 
   Motor Freight products (product metafield `custom.shipping_method`) do not
-  ship free. When `text` is passed, it must also mention free shipping, so
+  ship free below the Motor Freight threshold (theme setting
+  `motor_freight_free_shipping_threshold`, mirroring the "US Motor Freight"
+  delivery profile, free over $2,000). At or above it they do, so nothing is
+  hidden. When `text` is passed, it must also mention free shipping, so
   unrelated copy in the same block stays visible. Capture the output:
 
     {%- capture hide_fs -%}{%- render 'fd-hide-free-shipping', product: product, text: block.settings.text -%}{%- endcapture -%}
@@ -12,9 +17,21 @@
   - product {Object} required
   - text {String} optional. Copy to test for free shipping wording. Omit to
     test only the shipping method.
+  - price {Number} optional. Amount in cents to test against the threshold.
+    Defaults to the selected or first available variant price. The cart
+    passes the Motor Freight subtotal.
 {% endcomment %}
 {%- liquid
+  assign fd_mf_hide = false
   if product.metafields.custom.shipping_method.value == 'Motor Freight'
+    assign fd_mf_price = price | default: product.selected_or_first_available_variant.price
+    assign fd_mf_threshold = settings.motor_freight_free_shipping_threshold | default: 2000 | times: 100
+    if fd_mf_price <= fd_mf_threshold
+      assign fd_mf_hide = true
+    endif
+  endif
+
+  if fd_mf_hide
     if text == nil
       echo 'true'
     else
