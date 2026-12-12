@@ -181,6 +181,17 @@
       margin-bottom: {{ section.settings.margin_bottom }}px;
     }
   }
+
+  /* Desktop mega menu panel. Frosted glass with rounded bottom corners. */
+  @media screen and (min-width: 990px) {
+    #shopify-section-{{ section.id }} .mega-menu .mega-menu__content {
+      background: rgba(251, 250, 247, 0.55);
+      -webkit-backdrop-filter: blur(24px) saturate(170%);
+      backdrop-filter: blur(24px) saturate(170%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: 0 0 20px 20px;
+    }
+  }
 {%- endstyle -%}
 
 <script src="{{ 'details-disclosure.js' | asset_url }}" defer="defer"></script>
