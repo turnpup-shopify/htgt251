@@ -24,7 +24,8 @@
   }
 
   /* Every heading on a luxury PDP, including the sections below this one,
-     uses the title face. The ID keeps it above section level class rules. */
+     uses the title face. The ID keeps it above section level class rules,
+     such as .turnpup_header in tp-questions. */
   #MainContent:has({{ r }}) :is(h1, h2, h3, h4, h5, h6, .h0, .h1, .h2, .h3, .h4, .h5) {
     font-family: var(--pdp-title-font-family, 'Cormorant Garamond', Georgia, serif);
   }
