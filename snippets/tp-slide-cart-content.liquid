@@ -10,19 +10,25 @@
     assign free_shipping_enabled = true
   endif
 
+  # The Motor Freight rate is priced on the Motor Freight items' total
   assign fd_cart_has_motor_freight = false
+  assign fd_mf_product = nil
+  assign fd_mf_subtotal = 0
   for item in cart.items
-    capture fd_hide_fs_item
-      render 'fd-hide-free-shipping', product: item.product
-    endcapture
-    assign fd_hide_fs_item = fd_hide_fs_item | strip
-    if fd_hide_fs_item == 'true'
-      assign fd_cart_has_motor_freight = true
-      break
+    if item.product.metafields.custom.shipping_method.value == 'Motor Freight'
+      assign fd_mf_product = item.product
+      assign fd_mf_subtotal = fd_mf_subtotal | plus: item.final_line_price
     endif
   endfor
-  if fd_cart_has_motor_freight
-    assign free_shipping_enabled = false
+  if fd_mf_product
+    capture fd_hide_fs_cart
+      render 'fd-hide-free-shipping', product: fd_mf_product, price: fd_mf_subtotal
+    endcapture
+    assign fd_hide_fs_cart = fd_hide_fs_cart | strip
+    if fd_hide_fs_cart == 'true'
+      assign fd_cart_has_motor_freight = true
+      assign free_shipping_enabled = false
+    endif
   endif
 %}
 {% liquid
