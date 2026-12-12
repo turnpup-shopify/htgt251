@@ -23,6 +23,12 @@
     padding: var(--pdp-padding-top-mobile, 0) var(--pdp-padding-right-mobile, 0) var(--pdp-padding-bottom-mobile, 56px) var(--pdp-padding-left-mobile, 0);
   }
 
+  /* Every heading on a luxury PDP, including the sections below this one,
+     uses the title face. The ID keeps it above section level class rules. */
+  #MainContent:has({{ r }}) :is(h1, h2, h3, h4, h5, h6, .h0, .h1, .h2, .h3, .h4, .h5) {
+    font-family: var(--pdp-title-font-family, 'Cormorant Garamond', Georgia, serif);
+  }
+
   {{ r }} .pdp-lux__layout {
     display: flex;
     flex-direction: column;
