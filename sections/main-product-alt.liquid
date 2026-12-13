@@ -721,7 +721,9 @@
             endcase
             assign fd_block_text = block.settings.text
             if fd_hide_fs_block == 'true' and block.type != 'collapsible_tab'
-              assign fd_block_text = settings.motor_freight_callout_line1 | append: ' ' | append: settings.motor_freight_callout_line2 | strip
+              capture fd_block_text
+                render 'fd-motor-freight-callout', product: product
+              endcapture
               assign fd_hide_fs_block = ''
             endif
           -%}
@@ -1419,8 +1421,12 @@
                     assign fd_badge_line1 = block.settings.badge_1_line1 | default: 'Free shipping'
                     assign fd_badge_line2 = block.settings.badge_1_line2 | default: 'on orders $99+'
                     if fd_hide_fs_badge == 'true'
-                      assign fd_badge_line1 = settings.motor_freight_callout_line1
-                      assign fd_badge_line2 = settings.motor_freight_callout_line2
+                      capture fd_badge_line1
+                        render 'fd-motor-freight-callout', product: product, line: 1
+                      endcapture
+                      capture fd_badge_line2
+                        render 'fd-motor-freight-callout', product: product, line: 2
+                      endcapture
                     endif
                   -%}
                   <div class="pdp-atc-card__badge">
@@ -1669,8 +1675,12 @@
                       endcapture
                       assign fd_hide_fs_badge = fd_hide_fs_badge | strip
                       if fd_hide_fs_badge == 'true'
-                        assign tb_label = settings.motor_freight_callout_line1
-                        assign tb_subline = settings.motor_freight_callout_line2
+                        capture tb_label
+                          render 'fd-motor-freight-callout', product: product, line: 1
+                        endcapture
+                        capture tb_subline
+                          render 'fd-motor-freight-callout', product: product, line: 2
+                        endcapture
                       endif
                     -%}
                     {%- if tb_label != blank -%}

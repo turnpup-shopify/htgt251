@@ -1,0 +1,35 @@
+{% comment %}
+  Outputs the free shipping callout for a Motor Freight product below the
+  Motor Freight threshold, with [count] in the copy replaced by how many units
+  take the order past it. A $1,000 item with a $2,000 threshold gives 3,
+  since the free rate starts above the threshold.
+
+  Copy comes from the `motor_freight_callout_line1` / `_line2` theme settings.
+
+  Accepts:
+  - product {Object} required
+  - line {Number} optional. 1 or 2 for a single line of a two line badge.
+    Omit for both lines joined.
+  - price {Number} optional. Unit price in cents. Defaults to the selected or
+    first available variant price.
+{% endcomment %}
+{%- liquid
+  assign fd_mfc_price = price | default: product.selected_or_first_available_variant.price
+  assign fd_mfc_threshold = settings.motor_freight_free_shipping_threshold | default: 2000 | times: 100
+  assign fd_mfc_count = 2
+  if fd_mfc_price > 0
+    assign fd_mfc_count = fd_mfc_threshold | divided_by: fd_mfc_price | floor | plus: 1
+  endif
+  assign fd_mfc_count = fd_mfc_count | append: ''
+  assign fd_mfc_line1 = settings.motor_freight_callout_line1 | replace: '[count]', fd_mfc_count
+  assign fd_mfc_line2 = settings.motor_freight_callout_line2 | replace: '[count]', fd_mfc_count
+
+  case line
+    when 1
+      echo fd_mfc_line1
+    when 2
+      echo fd_mfc_line2
+    else
+      echo fd_mfc_line1 | append: ' ' | append: fd_mfc_line2 | strip
+  endcase
+-%}

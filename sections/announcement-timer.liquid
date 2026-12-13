@@ -62,7 +62,9 @@
               assign fd_hide_fs_block = fd_hide_fs_block | strip
               assign fd_ann_text = b.text
               if fd_hide_fs_block == 'true'
-                assign fd_ann_text = settings.motor_freight_callout_line1 | append: ' ' | append: settings.motor_freight_callout_line2 | strip
+                capture fd_ann_text
+                  render 'fd-motor-freight-callout', product: product
+                endcapture
               endif
             -%}
             {% if section.settings.separator_text != blank and fd_ann_shown > 0 %}

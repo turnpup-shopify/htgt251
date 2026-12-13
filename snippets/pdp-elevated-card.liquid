@@ -243,8 +243,12 @@
       assign fd_badge_line1 = block.settings.badge_1_line1 | default: 'Free shipping'
       assign fd_badge_line2 = block.settings.badge_1_line2 | default: 'on orders $99+'
       if fd_hide_fs_badge == 'true'
-        assign fd_badge_line1 = settings.motor_freight_callout_line1
-        assign fd_badge_line2 = settings.motor_freight_callout_line2
+        capture fd_badge_line1
+          render 'fd-motor-freight-callout', product: product, line: 1
+        endcapture
+        capture fd_badge_line2
+          render 'fd-motor-freight-callout', product: product, line: 2
+        endcapture
       endif
     -%}
     <div class="pdp-elevated-card__badge">

@@ -371,7 +371,8 @@
       </div>
 
       {% if fd_cart_has_motor_freight %}
-        <p class="tp-slide-cart__note">{{ settings.motor_freight_callout_line1 }} {{ settings.motor_freight_callout_line2 }}</p>
+        {%- assign fd_mf_remaining = settings.motor_freight_free_shipping_threshold | default: 2000 | times: 100 | plus: 1 | minus: fd_mf_subtotal -%}
+        <p class="tp-slide-cart__note">Add {{ fd_mf_remaining | money }} more for Free Shipping</p>
       {% elsif free_shipping_enabled == false %}
         <p class="tp-slide-cart__note">As a new customer you qualify for free shipping.</p>
       {% endif %}

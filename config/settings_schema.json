@@ -206,14 +206,14 @@
         "type": "text",
         "id": "motor_freight_callout_line1",
         "label": "Motor Freight callout line 1",
-        "default": "Speedy Shipping &",
-        "info": "Replaces free shipping callouts on Motor Freight items below the threshold. Two line badges show each line separately."
+        "default": "Free Shipping",
+        "info": "Replaces free shipping callouts on Motor Freight items below the threshold. [count] becomes how many units take the order past it. Two line badges show each line separately."
       },
       {
         "type": "text",
         "id": "motor_freight_callout_line2",
         "label": "Motor Freight callout line 2",
-        "default": "Round the Clock Customer Service"
+        "default": "on [count] or more items"
       },
       {
         "type": "text",

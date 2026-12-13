@@ -84,8 +84,12 @@
           assign fd_tb_title = block.settings.title
           assign fd_tb_text = block.settings.text
           if fd_hide_fs_block == 'true'
-            assign fd_tb_title = settings.motor_freight_callout_line1
-            assign fd_tb_text = settings.motor_freight_callout_line2
+            capture fd_tb_title
+              render 'fd-motor-freight-callout', product: product, line: 1
+            endcapture
+            capture fd_tb_text
+              render 'fd-motor-freight-callout', product: product, line: 2
+            endcapture
           endif
         -%}
         {%- if block.type == 'trust_item' -%}
