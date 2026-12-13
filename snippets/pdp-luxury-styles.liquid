@@ -38,6 +38,53 @@
     font-family: var(--pdp-title-font-family, 'Cormorant Garamond', Georgia, serif);
   }
 
+  /* One size and weight for every section title below the product, so the
+     page reads as one scale whatever each section's own settings say. */
+  #MainContent:has({{ r }})
+    :is(
+      .trust-bar__heading,
+      .module-tp-image-rows .header-content > h2,
+      .turnpup_header,
+      .featured-row-section .feature-row__text > h2,
+      .tp-scene__title,
+      .custom-carousel-slider-container .header,
+      .jdgm-rev-widg__title,
+      .flwr-title,
+      .multicolumn .title-wrapper-with-link .title,
+      .tp-quiz__title,
+      .pdp_product_carousel_title,
+      .product-recommendations__heading,
+      .tp_related_results h2,
+      .tp_seo_footer_container .seo_footer > h2
+    ) {
+    font-size: var(--pdp-section-title-font-size-mobile, 26px);
+    font-weight: var(--pdp-section-title-font-weight, 400);
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+
+  @media screen and (min-width: 990px) {
+    #MainContent:has({{ r }})
+      :is(
+        .trust-bar__heading,
+        .module-tp-image-rows .header-content > h2,
+        .turnpup_header,
+        .featured-row-section .feature-row__text > h2,
+        .tp-scene__title,
+        .custom-carousel-slider-container .header,
+        .jdgm-rev-widg__title,
+        .flwr-title,
+        .multicolumn .title-wrapper-with-link .title,
+        .tp-quiz__title,
+        .pdp_product_carousel_title,
+        .product-recommendations__heading,
+        .tp_related_results h2,
+        .tp_seo_footer_container .seo_footer > h2
+      ) {
+      font-size: var(--pdp-section-title-font-size-desktop, 34px);
+    }
+  }
+
   {{ r }} .pdp-lux__layout {
     display: flex;
     flex-direction: column;
