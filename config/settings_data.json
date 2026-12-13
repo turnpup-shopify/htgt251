@@ -498,11 +498,25 @@
         "disabled": false,
         "settings": {
           "greeting_message": "🙋‍♂️ Hello — I'm Alice from California let me know if you have any questions on price, shipping, or availability!",
+          "show_featured_products": true,
+          "featured_products": [
+            "green-swivel-chair-moss-boucle-34-inch",
+            "wood-entryway-stool"
+          ],
+          "background_color": "#FFFFFF",
+          "font_color": "#000000",
+          "agent_invert_activator_colors": true,
           "button_color": "#202a36",
+          "launcher_style": "button",
           "button_icon": "chat_bubble",
           "button_text": "chat_with_us",
           "button_horizontal_position": "bottom_right",
-          "button_vertical_position": "lowest"
+          "button_vertical_position": "lowest",
+          "agent_inherit_fonts": true,
+          "agent_font": "system_ui_n4",
+          "agent_font_size": 14,
+          "agent_activator_font_size": 16,
+          "agent_border_radius": 16
         }
       }
     }
