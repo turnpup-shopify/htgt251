@@ -65,6 +65,7 @@
       --pdp-muted: {{ section.settings.lux_muted_color }};
       --pdp-brass: {{ section.settings.lux_brass_color }};
       --pdp-savings: {{ section.settings.lux_savings_color }};
+      --pdp-savings-badge: {{ section.settings.lux_savings_badge_color }};
       --pdp-rule: {{ section.settings.lux_rule_color }};
       --pdp-media-bg: {{ section.settings.lux_media_bg_color }};
       --pdp-timer-bg: {{ section.settings.lux_timer_bg_color }};
@@ -3592,6 +3593,13 @@
       "id": "lux_savings_color",
       "label": "Savings text",
       "default": "#6E4A35",
+      "visible_if": "{{ section.settings.visual_style == 'luxury' }}"
+    },
+    {
+      "type": "color",
+      "id": "lux_savings_badge_color",
+      "label": "Save badge text",
+      "default": "#2E5A3C",
       "visible_if": "{{ section.settings.visual_style == 'luxury' }}"
     },
     {
