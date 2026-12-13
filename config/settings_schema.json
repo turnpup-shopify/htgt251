@@ -213,7 +213,7 @@
         "type": "text",
         "id": "motor_freight_callout_line2",
         "label": "Motor Freight callout line 2",
-        "default": "on [count] or more items"
+        "default": "on [count] or more of this item"
       },
       {
         "type": "text",
