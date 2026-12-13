@@ -276,7 +276,7 @@
         "subtitle_font_color": "#5a5047",
         "price_font_family": "'Cormorant Garamond', Georgia, serif",
         "price_font_size_desktop": 34,
-        "price_font_size_mobile": 30,
+        "price_font_size_mobile": 24,
         "price_font_weight": 500,
         "price_font_color": "#2b2520",
         "body_font_family": "Jost, system-ui, sans-serif",
