@@ -111,7 +111,7 @@
         "shipping_line": {
           "type": "trust_text",
           "settings": {
-            "text": "Ships free in 3 to 6 business days"
+            "text": "Ships free"
           }
         },
         "trust_badges": {
