@@ -44,7 +44,7 @@
             "description_font_weight": "600",
             "description_margin_top": "0em",
             "description_margin_bottom": ".7em",
-            "link_label": "End of Year Clearance Sale",
+            "link_label": "Shop Black Friday Now",
             "link": "shopify://pages/unique-designer-furniture",
             "is_hero_button": true,
             "link_label_two": "",
@@ -875,7 +875,7 @@
             "image": "shopify://shop_images/50170-114484-10.jpg",
             "title": "",
             "subtext": "",
-            "link": "shopify://products/reclaimed-oak-coffee-table-66-inch",
+            "link": "shopify://products/camerlin-coffee-table-2-cartons",
             "overlay_color": "#000000",
             "overlay_opacity": 0,
             "text_color": "#ffffff"
@@ -1664,7 +1664,7 @@
         "frame_6DJK4N": {
           "type": "frame",
           "settings": {
-            "product": "rattan-console-table-52-inch",
+            "product": "beach-console-table",
             "caption": "",
             "link": "",
             "frame_style": "organic-circle"

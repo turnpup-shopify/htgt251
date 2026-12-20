@@ -4,8 +4,8 @@
     "theme_name": "Dawn",
     "theme_version": "5.0.0",
     "theme_author": "Shopify",
-    "theme_documentation_url": "https:\/\/help.shopify.com\/manual\/online-store\/themes",
-    "theme_support_url": "https:\/\/support.shopify.com\/"
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
   },
   {
     "name": "Custom Settings",
@@ -93,7 +93,7 @@
       {
         "type": "color",
         "id": "button_border_color_hover",
-        "label": "HOVER: Button Border\/Text Color",
+        "label": "HOVER: Button Border/Text Color",
         "default": "#ffffff"
       },
       {
@@ -314,6 +314,13 @@
         "id": "gwp_discount_code",
         "label": "GWP discount code",
         "info": "Optional. If set, this discount code is automatically applied when the customer adds the free gift to their cart."
+      },
+      {
+        "type": "checkbox",
+        "id": "tp_uttermost_card_prefix",
+        "label": "Add Uttermost to product names in Uttermost collections",
+        "default": true,
+        "info": "Shows on product cards only when the collection title contains Uttermost and the product vendor is Uttermost."
       }
     ]
   },

@@ -35,6 +35,21 @@
 
 {% comment %} /* TURNPUP vvvvvvvv */ {% endcomment %}
 {%- assign show_sale_percentage = true -%}
+{%- comment -%} Uttermost prefix on product cards in Uttermost collections. Toggle under Theme settings, Custom Settings. {%- endcomment -%}
+{%- liquid
+  assign tp_add_uttermost = false
+  if settings.tp_uttermost_card_prefix and collection and card_product.vendor == 'Uttermost'
+    if collection.title contains 'Uttermost'
+      assign tp_add_uttermost = true
+    endif
+  endif
+  assign tp_card_title = card_product.title
+  if tp_add_uttermost
+    unless card_product.title contains 'Uttermost'
+      assign tp_card_title = 'Uttermost ' | append: card_product.title
+    endunless
+  endif
+-%}
 {%- if reverse_image == true -%}
     {%- assign reverse_image = true -%}
   {%- else -%}
@@ -85,6 +100,7 @@
     {%- if card_product.metafields.custom.name_on_collections != null and card_product.metafields.custom.name_on_collections != "" -%}
       {%- assign has_collection_name = true -%}
       {%- assign collection_name = card_product.metafields.custom.name_on_collections -%}  
+      {%- if tp_add_uttermost -%}{%- unless collection_name contains 'Uttermost' -%}{%- assign collection_name = 'Uttermost ' | append: collection_name -%}{%- endunless -%}{%- endif -%}
     {%- endif -%}
     
     {%- if card_product.metafields.custom.website_link != "" and card_product.metafields.custom.website_link != blank -%}
@@ -239,7 +255,7 @@
                       {%- if has_collection_name -%}
                         {{ collection_name | escape }}
                       {%- else -%}
-                        {{ card_product.title | escape }}
+                        {{ tp_card_title | escape }}
                       {%- endif -%}
                     {% endif %}
                   </a>
@@ -307,7 +323,7 @@
                     {%- if has_collection_name -%}
                       {{ collection_name | escape }}
                     {%- else -%}
-                      {{ card_product.title | escape }}
+                      {{ tp_card_title | escape }}
                     {%- endif -%}
                   {% endif %}
                 </a>
@@ -718,7 +734,7 @@
                                   {%- if has_collection_name -%}
                                     {{ collection_name | escape }}
                                   {%- else -%}
-                                    {{ card_product.title | escape }}
+                                    {{ tp_card_title | escape }}
                                   {%- endif -%}
                                 {% endif %}
                               </h3>
